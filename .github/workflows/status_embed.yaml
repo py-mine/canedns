@@ -1,0 +1,72 @@
+---
+name: Status Embed
+
+on:
+  workflow_run:
+    workflows:
+      - CI
+    types:
+      - completed
+
+permissions:
+  actions: read
+
+jobs:
+  status_embed:
+    name: Send Status Embed to Discord
+    runs-on: ubuntu-latest
+
+    steps:
+      # A workflow_run event does not contain all the information we need for a PR embed.
+      # That's why we upload an artifact with that information in the CI workflow.
+      # Retrieve this artifact.
+      - name: Download Pull Request Payload
+        id: pr_payload
+        if: github.event.workflow_run.event == 'pull_request'
+        uses: actions/download-artifact@v8.0.2
+        continue-on-error: true
+        with:
+          name: pull-request-payload
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+          path: pr-payload
+
+      - name: Get Pull Request Information
+        id: pr_info
+        if: steps.pr_payload.outcome == 'success'
+        run: |
+          payload="pr-payload/pull_request_payload.json"
+
+          extract() {
+            jq -r "$1 // empty | tostring | gsub(\"[\r\n]\"; \" \")" "$payload"
+          }
+
+          echo "pr_author_login=$(extract '.user.login')" >> "$GITHUB_OUTPUT"
+          echo "pr_number=$(extract '.number')" >> "$GITHUB_OUTPUT"
+          echo "pr_title=$(extract '.title')" >> "$GITHUB_OUTPUT"
+          echo "pr_source=$(extract '.head.label')" >> "$GITHUB_OUTPUT"
+
+      # Send an informational status embed to Discord instead of the
+      # standard embeds that Discord sends. This embed will contain
+      # more information and we can fine tune when we actually want
+      # to send an embed.
+      - name: GitHub Actions Status Embed for Discord
+        uses: SebastiaanZ/github-status-embed-for-discord@v0.3.0
+        with:
+          # Our GitHub Actions webhook
+          webhook_id: "1583927765739114569"
+          webhook_token: ${{ secrets.webhook_token }}
+
+          # We need to provide the information of the workflow that
+          # triggered this workflow instead of this workflow.
+          workflow_name: ${{ github.event.workflow_run.name }}
+          run_id: ${{ github.event.workflow_run.id }}
+          run_number: ${{ github.event.workflow_run.run_number }}
+          status: ${{ github.event.workflow_run.conclusion }}
+          sha: ${{ github.event.workflow_run.head_sha }}
+
+          # Now we can use the information extracted in the previous step:
+          pr_author_login: ${{ steps.pr_info.outputs.pr_author_login }}
+          pr_number: ${{ steps.pr_info.outputs.pr_number }}
+          pr_title: ${{ steps.pr_info.outputs.pr_title }}
+          pr_source: ${{ steps.pr_info.outputs.pr_source }}

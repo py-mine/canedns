@@ -1,0 +1,88 @@
+[project]
+name = "canedns"
+dynamic = ["version"] # handled by hatch-vcs
+description = "Library providing easy sync and async DNS interactions"
+readme = "README.md"
+authors = [
+    { name = "ItsDrike", email = "itsdrike@protonmail.com" },
+    { name = "PerchunPak", email = "perchunpak@gmail.com" },
+]
+maintainers = [
+    { name = "ItsDrike", email = "itsdrike@protonmail.com" },
+    { name = "PerchunPak", email = "perchunpak@gmail.com" },
+]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: GNU Lesser General Public License v3 or later (LGPLv3+)",
+  "Natural Language :: English",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Topic :: Software Development :: Libraries",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Topic :: Internet :: Name Service (DNS)",
+  "Topic :: System :: Networking",
+  "Typing :: Typed",
+]
+keywords = ["dns"]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.urls]
+Documentation = "https://py-mine.github.io/pinedns/latest/"
+Repository = "https://github.com/py-mine/pinedns"
+Issues = "https://github.com/py-mine/pinedns/issues"
+Discord = "https://discord.gg/C2wX7zduxC"
+
+[tool.uv]
+default-groups = ["dev"]
+# Invalidate cached package metadata after a git commit/tag change
+# or after a change in pyproject.toml. This is needed as we're using
+# hatch-vcs with dynamic versioning based on git.
+cache-keys = [
+    { file = "pyproject.toml" },
+    { git = { commit = true, tags = true } },
+]
+
+[dependency-groups]
+dev = [
+  "poethepoet~=0.49.0",
+  { include-group = "lint" },
+  { include-group = "test" },
+  { include-group = "docs" },
+]
+lint = [
+  "prek~=0.6.0",
+  "pyrefly~=1.6.0.dev4",
+  "ruff~=0.17.0",
+  "typing-extensions~=4.16.0",
+]
+test = [
+  "pytest~=9.2.0",
+  "pytest-asyncio~=1.5.0",
+  "pytest-cov~=7.1.0",
+]
+docs = [
+    "zensical>=0.1.7",
+]
+
+[build-system]
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+source = "vcs"
+fallback-version = "0.0.0.dev0"
+
+[tool.hatch.version.raw-options]
+version_scheme = "no-guess-dev"
+local_scheme = "no-local-version"
+
+[tool.poe.tasks]
+version = "python -c 'from importlib.metadata import version; print(version(\"canedns\"))'"
