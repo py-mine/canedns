@@ -35,9 +35,9 @@ requires-python = ">=3.11"
 dependencies = []
 
 [project.urls]
-Documentation = "https://py-mine.github.io/pinedns/latest/"
-Repository = "https://github.com/py-mine/pinedns"
-Issues = "https://github.com/py-mine/pinedns/issues"
+Documentation = "https://py-mine.github.io/canedns/latest/"
+Repository = "https://github.com/py-mine/canedns"
+Issues = "https://github.com/py-mine/canedns/issues"
 Discord = "https://discord.gg/C2wX7zduxC"
 
 [tool.uv]
@@ -69,8 +69,16 @@ test = [
   "pytest-cov~=7.1.0",
 ]
 docs = [
+    "mike",
     "zensical>=0.1.7",
 ]
+
+[tool.uv.sources]
+# The Zensical team maintains a fork of mike (project for versioning
+# support for MkDocs) that supports Zensical, it doesn't have a PyPI
+# package as it's a temporary solution until Zensical gets native
+# versioning support itself.
+mike = { git = "https://github.com/squidfunk/mike.git" }
 
 [build-system]
 requires = ["hatchling", "hatch-vcs"]
@@ -86,3 +94,35 @@ local_scheme = "no-local-version"
 
 [tool.poe.tasks]
 version = "python -c 'from importlib.metadata import version; print(version(\"canedns\"))'"
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "--strict-markers --doctest-modules --cov -vvv"
+testpaths = ["tests"]
+tmp_path_retention_policy = "failed"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+asyncio_default_test_loop_scope = "function"
+
+[tool.coverage.run]
+source = ["canedns"]
+relative_files = true
+parallel = true
+branch = true
+timid = false
+
+[tool.coverage.report]
+precision = 2 # number of decimal places
+fail_under = 80
+show_missing = true
+sort = "cover"
+exclude_also = [
+    '^\s*if (t\.|typing\.)?TYPE_CHECKING:',
+    '^\s*@(t\.|typing\.)?overload\b',
+    '^\s*@(abc\.)?abstractmethod\b',
+    '^\s*def __repr__\(',
+    '^\s*class .*\bProtocol\b',
+    '^\s*raise NotImplementedError\b',
+    '^\s*return NotImplemented',
+    '^\s*if __name__ == "__main__":',
+]

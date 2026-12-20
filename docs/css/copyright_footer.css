@@ -1,0 +1,43 @@
+/* Place the copyright text on the same line as the "Made with Zensical" text.
+ *
+ * By default, it would be shown as two lines, which makes the footer needlessly
+ * too big. This still falls back to a two line view on small screens.
+ * */
+
+.md-copyright {
+    display: flow-root;
+    flex: 1;
+    text-align: right;
+}
+
+.md-copyright__highlight {
+    float: left;
+    text-align: left;
+}
+
+@media screen and (max-width: 600px) {
+    .md-copyright {
+        text-align: center;
+    }
+
+    .md-copyright__highlight {
+        float: none;
+        text-align: center;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .md-footer-meta__inner {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .md-copyright {
+        text-align: center;
+    }
+
+    .md-copyright__highlight {
+        float: none;
+        text-align: center;
+    }
+}

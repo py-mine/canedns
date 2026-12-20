@@ -1,0 +1,21 @@
+/* Homepage content width */
+.md-main__inner:has(.home-title) {
+    max-width: 1300px;
+}
+
+/* Homepage title */
+.md-typeset h1.home-title {
+    display: flex;
+    align-items: center;
+    gap: 0.25em;
+
+    font-size: clamp(2rem, 6vw, 75px);
+    font-weight: 700;
+    color: var(--md-default-fg-color);
+}
+
+/* Homepage logo */
+.home-title img {
+    width: 1.4em;
+    height: auto;
+}

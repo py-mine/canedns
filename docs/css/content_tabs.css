@@ -1,0 +1,20 @@
+/* Improves the content tab's UI to add more distinct borders. */
+
+.md-typeset .tabbed-set {
+    border: 1px solid var(--md-default-fg-color--lighter);
+    border-radius: 0.3rem;
+}
+
+.md-typeset .tabbed-set > .tabbed-content {
+    border: none;
+    box-shadow: 0 -1px 0 var(--md-default-fg-color--lightest);
+}
+
+.md-typeset .tabbed-set .result {
+    border: none;
+    box-shadow: none;
+}
+
+.md-typeset .tabbed-block > p {
+    margin-inline: 0.8rem;
+}

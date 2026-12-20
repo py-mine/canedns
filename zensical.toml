@@ -1,0 +1,151 @@
+[project]
+site_name = "CaneDNS"
+site_url = "https://py-mine.github.io/canedns"
+site_description = "Library providing easy sync and async DNS interactions"
+site_author = "ItsDrike"
+copyright = 'CaneDNS Documentation &copy; 2026 by <a href="mailto:itsdrike@protonmail.com">ItsDrike</a>'
+
+repo_url = "https://github.com/py-mine/canedns"
+repo_name = "py-mine/canedns"
+edit_uri = "edit/main/docs/"
+
+watch = [
+  "LICENSE.txt",
+  "LICENSE-THIRD-PARTY.txt",
+  "ATTRIBUTION.md",
+  "SECURITY.md",
+  "CHANGELOG.md",
+]
+
+nav = [
+  { "Home" = "index.md" },
+  { "Installation" = "installation.md" },
+  { "Usage" = "usage/index.md"},
+  { "Meta" = [
+    { "Getting help" = "meta/support.md" },
+    { "Versioning Model" = "meta/versioning.md" },
+    { "Changelog" = "meta/changelog.md" },
+    { "Code of Conduct" = "meta/code-of-conduct.md" },
+    { "Attributions" = "meta/attribution.md" },
+    { "License" = "meta/license.md" },
+  ]},
+  { "Contributing" = [
+    { "Bugs & Feature requests" = "contributing/issue-guide.md" },
+    { "Making a pull request" = "contributing/making-a-pr.md" },
+    { "Security Policy" = "contributing/security-policy.md" },
+    { "Guides" = [
+      "contributing/guides/index.md",
+    ]}
+  ]},
+  { "API Reference" = [
+    "reference/index.md"
+  ]},
+]
+
+extra_css = [
+  "css/palette.css",
+  "css/home_title.css",
+  "css/admonitions.css",
+  "css/copyright_footer.css",
+  "css/content_tabs.css",
+]
+# extra_javascript = ["javascripts/extra.js"]
+
+[project.theme]
+# variant = "classic"
+# custom_dir = "overrides"
+favicon = "assets/canedns_logo.png"
+logo = "assets/canedns_logo.png"
+language = "en"
+features = [
+  "announce.dismiss",
+  # "content.action.edit",
+  # "content.action.view",
+  "content.code.annotate",
+  "content.code.copy",
+  "content.code.select",
+  "content.footnote.tooltips",
+  "content.tabs.link",
+  "content.tooltips",
+  # "header.autohide",
+  # "navigation.expand",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.instant.prefetch",
+  # "navigation.instant.progress",
+  "navigation.path",
+  # "navigation.prune",
+  "navigation.sections",
+  "navigation.tabs",
+  "navigation.tabs.sticky",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  "toc.follow",
+]
+
+[project.theme.icon]
+repo = "fontawesome/brands/github"
+
+[project.theme.font]
+text = "Inter"
+code = "Jetbrains Mono"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "teal"
+accent = "green"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "teal"
+accent = "light green"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/discord"
+link = "https://discord.gg/C2wX7zduxC"
+name = "Py-Mine Organization's Discord Server"
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+toc.permalink = true
+pymdownx.arithmatex.generic = true
+pymdownx.betterem = {}
+pymdownx.caret = {}
+pymdownx.details = {}
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.magiclink = {}
+pymdownx.mark = {}
+pymdownx.smartsymbols = {}
+pymdownx.snippets = { check_paths = true, base_path = ["."] }
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.tabbed.alternate_style = true
+pymdownx.tabbed.combine_header_slug = true
+pymdownx.tasklist.custom_checkbox = true
+pymdownx.tilde = {}
+pymdownx.quotes.callouts = true
