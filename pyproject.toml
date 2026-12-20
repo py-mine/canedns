@@ -198,6 +198,7 @@ ignore = [
   # Other things
   "compare-to-empty-string",
   "magic-value-comparison",
+  "missing-trailing-comma", # formatter conflict
   "missing-copyright-notice",
   "missing-todo-author",
   "missing-todo-link",
