@@ -29,7 +29,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          uv sync --no-default-groups --group test
+          uv sync --no-default-groups --group ci --group test
 
       - name: Run pytest
         shell: bash

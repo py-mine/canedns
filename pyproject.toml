@@ -53,6 +53,7 @@ cache-keys = [
 [dependency-groups]
 dev = [
   "poethepoet~=0.49.0",
+  "towncrier~=26.9.0",
   { include-group = "lint" },
   { include-group = "test" },
   { include-group = "docs" },
@@ -69,8 +70,18 @@ test = [
   "pytest-cov~=7.1.0",
 ]
 docs = [
-    "mike",
-    "zensical>=0.1.7",
+  "mike",  # git source
+  "zensical~=0.1.7", # defined in dev group (needed for changelog preview)
+  "towncrier",
+  "markdown-exec~=1.14.1",
+]
+ci = [
+  "poethepoet", # defined in dev group
+]
+ci-release = [
+  "packaging~=26.4",
+  "towncrier", # defined in dev group
+  { include-group = "ci" },
 ]
 
 [tool.uv.sources]
@@ -125,4 +136,21 @@ exclude_also = [
     '^\s*raise NotImplementedError\b',
     '^\s*return NotImplemented',
     '^\s*if __name__ == "__main__":',
+]
+
+[tool.towncrier]
+package = "canedns"
+directory = "changes"
+filename = "CHANGELOG.md"
+template = "towncrier:default.md"
+title_format = "## Version {version} ({project_date})"
+issue_format = "[#{issue}](https://github.com/py-mine/canedns/issues/{issue})"
+orphan_prefix = "+"
+type = [
+  { name = "Breaking Changes", directory = "breaking" },
+  { name = "Deprecations", directory = "deprecation" },
+  { name = "Features", directory = "feature" },
+  { name = "Bugfixes", directory = "bugfix" },
+  { name = "Documentation Improvements", directory = "docs" },
+  { name = "Internal Changes", directory = "internal" },
 ]

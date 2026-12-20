@@ -1,0 +1,50 @@
+---
+name: Changelog Fragment present
+
+on:
+  pull_request:
+    types: [labeled, unlabeled, opened, reopened, synchronize]
+    branches:
+      - main
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.15"
+
+jobs:
+  check-fragment-added:
+    if: github.event.pull_request.user.type != 'Bot' && !contains(github.event.pull_request.labels.*.name, 'skip-fragment-check')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          # Do a full (non-shallow) clone.
+          #
+          # This is needed, `towncrier check` runs `git diff --name-only origin/main...`.
+          fetch-depth: 0
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          version: "latest"
+          python-version: ${{ env.PYTHON_VERSION }}
+          activate-environment: true
+          enable-cache: true
+          cache-suffix: "changelog"
+
+      - name: Install dependencies
+        run: |
+          uv sync --locked --only-group ci-release
+
+      - name: Check if changelog fragment was added
+        run: |
+          if ! towncrier check --compare-with origin/${{ github.base_ref }}; then
+            echo "------------------------------------------------------"
+            echo "Please refer to changes/README.md for more information"
+            exit 1
+          fi

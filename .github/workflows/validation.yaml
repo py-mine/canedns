@@ -26,7 +26,7 @@ jobs:
       - name: Install dependencies
         run: |
           # We need the test & docs groups to allow pyrefly to type-check the code in tests/ & docs/
-          uv sync --no-default-groups --group lint --group test --group docs
+          uv sync --no-default-groups --group ci --group lint --group test --group docs
 
       - name: Get prek version
         id: prek_version

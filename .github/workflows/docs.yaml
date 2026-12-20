@@ -70,6 +70,18 @@ jobs:
         with:
           token: ${{ steps.app-token.outputs.token || github.token }}
           persist-credentials: ${{ inputs.release_type != 'build-only' }}
+          # Do a full (non-shallow) clone.
+          #
+          # We do this for two reasons:
+          #
+          # - we want the `gh-pages` branch accessible to `mike deploy`
+          #   (otherwise it would create a new one and then fail on pushing due
+          #   to conflicting histories).
+          # - The documentation build is invoking a towncrier changelog
+          #   generation script, which fetches the project version from the
+          #   package metadata. The version in these metadata is populated by
+          #   hatch-vcs dynamically, however, it needs the proper git tag
+          #   history to report the correct version tag.
           fetch-depth: 0
 
       - name: Setup git config
@@ -88,7 +100,7 @@ jobs:
           cache-suffix: "docs"
 
       - name: Install dependencies
-        run: uv sync --locked --no-default-groups --group docs
+        run: uv sync --locked --no-default-groups --group ci --group docs
 
       - name: Build documentation
         if: inputs.release_type == 'build-only' || inputs.release_type == 'preview'

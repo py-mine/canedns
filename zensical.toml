@@ -15,6 +15,7 @@ watch = [
   "ATTRIBUTION.md",
   "SECURITY.md",
   "CHANGELOG.md",
+  "changes",
 ]
 
 nav = [
@@ -35,6 +36,7 @@ nav = [
     { "Security Policy" = "contributing/security-policy.md" },
     { "Guides" = [
       "contributing/guides/index.md",
+      { "Changelog" = "contributing/guides/changelog.md" },
     ]}
   ]},
   { "API Reference" = [
@@ -149,3 +151,6 @@ pymdownx.tabbed.combine_header_slug = true
 pymdownx.tasklist.custom_checkbox = true
 pymdownx.tilde = {}
 pymdownx.quotes.callouts = true
+
+[project.plugins]
+markdown-exec ={}
