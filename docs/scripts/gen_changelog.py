@@ -4,8 +4,8 @@ This script is intended to be ran by Zensical to generate a markdown output
 that will be included in the changelog page of the documentation.
 """
 
-import subprocess
 import importlib.metadata
+import subprocess  # ruff: ignore[suspicious-subprocess-import]
 
 PACKAGE_NAME = "canedns"
 INDENT_PREFIX = "    "  # we use 4 spaces for single indent
@@ -13,8 +13,8 @@ INDENT_PREFIX = "    "  # we use 4 spaces for single indent
 
 def get_changelog(version: str) -> str:
     """Generate draft changelog for the given project version."""
-    proc = subprocess.run(
-        ["towncrier", "build", "--draft", "--version", version],
+    proc = subprocess.run(  # ruff: ignore[subprocess-without-shell-equals-true]
+        ["towncrier", "build", "--draft", "--version", version],  # ruff: ignore[start-process-with-partial-path]
         capture_output=True,
         check=True,
     )
