@@ -239,3 +239,4 @@ convention = "google"
 
 [tool.ruff.format]
 line-ending = "lf"
+exclude = ["docs/meta/changelog.md"]
