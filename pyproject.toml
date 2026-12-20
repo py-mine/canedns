@@ -108,7 +108,7 @@ version = "python -c 'from importlib.metadata import version; print(version(\"ca
 
 [tool.pytest.ini_options]
 minversion = "6.0"
-addopts = "--strict-markers --doctest-modules --cov -vvv"
+addopts = "--strict-markers --doctest-modules --cov --no-cov-on-fail -vvv"
 testpaths = ["tests"]
 tmp_path_retention_policy = "failed"
 asyncio_mode = "auto"
