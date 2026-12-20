@@ -1,4 +1,7 @@
-# <img src="https://raw.githubusercontent.com/py-mine/canedns/main/docs/assets/canedns_logo.png" height="25" alt=""> CaneDNS
+<h1>
+  <img src="https://raw.githubusercontent.com/py-mine/canedns/main/docs/assets/canedns_logo.png" height="40" align="top" alt="">
+  CaneDNS
+</h1>
 
 [![Discord](https://img.shields.io/discord/936788458939224094.svg?logo=Discord)](https://discord.gg/C2wX7zduxC)
 ![Python versions](https://img.shields.io/pypi/pyversions/canedns.svg)
