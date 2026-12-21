@@ -36,7 +36,16 @@ nav = [
     { "Security Policy" = "contributing/security-policy.md" },
     { "Guides" = [
       "contributing/guides/index.md",
+      { "Setting things up" = "contributing/guides/setup.md" },
+      { "Style Guide" = "contributing/guides/style-guide.md" },
+      { "Type hinting" = "contributing/guides/type-hints.md" },
+      { "Pre-commit" = "contributing/guides/pre-commit.md" },
       { "Changelog" = "contributing/guides/changelog.md" },
+      { "Breaking changes" = "contributing/guides/breaking-changes.md" },
+      { "Unit Tests" = "contributing/guides/unit-tests.md" },
+      { "Documentation" = "contributing/guides/documentation.md" },
+      { "API Reference" = "contributing/guides/api-reference.md" },
+      { "Great commits" = "contributing/guides/great-commits.md" },
     ]}
   ]},
   { "API Reference" = [
