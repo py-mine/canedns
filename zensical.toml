@@ -115,6 +115,10 @@ accent = "light green"
 toggle.icon = "lucide/moon"
 toggle.name = "Switch to system preference"
 
+[project.extra.version]
+provider = "mike"
+alias = true
+
 [[project.extra.social]]
 icon = "fontawesome/brands/discord"
 link = "https://discord.gg/C2wX7zduxC"
