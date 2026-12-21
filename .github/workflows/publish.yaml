@@ -1,0 +1,269 @@
+---
+name: Publish to PyPI / GitHub
+
+on:
+  push:
+    tags:
+      # This pattern is not a typical regular expression, see:
+      # https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#filter-pattern-cheat-sheet
+      - "v[0-9]+.[0-9]+.[0-9]+*"
+    branches:
+      # Also run on every commit to main. This allows us to test the build & release pipeline and eventually leads to a
+      # Test PyPI release. Unlike with a tag push, this will not release a full PyPI release, nor create a GitHub release.
+      - main
+
+permissions: {}
+
+env:
+  PYTHON_VERSION: "3.15"
+
+jobs:
+  build:
+    name: "Build the project"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    outputs:
+      version: ${{ steps.check-version.outputs.version }}
+      prerelease: ${{ steps.check-version.outputs.prerelease }}
+      tagged_release: ${{ steps.check-version.outputs.tagged_release }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          # Do a full (non-shallow) clone.
+          #
+          # This is needed as we're using hatch-vcs to dynamically pick up the
+          # project's version, which it's doing based on the git tags.
+          fetch-depth: 0
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "latest"
+          python-version: ${{ env.PYTHON_VERSION }}
+          activate-environment: true
+          enable-cache: true
+          cache-suffix: "build"
+
+      - name: Install dependencies
+        run: |
+          uv sync --locked --no-default-groups --group ci-release
+
+      - name: Check version status
+        id: check-version
+        run: |
+          version="$(poe -q version)"
+
+          echo "Project version: $version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+          # Determine whether we're doing an actual tagged release (e.g. this
+          # workflow was triggered by a git tag ref that matches the project's
+          # current version), or if this is just a dev release.
+          #
+          # For tagged releases, it will mean that alongside the other regular
+          # steps, we will also perform a push to PyPI. For untagged releases,
+          # we only push to Test PyPI.
+          if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
+            echo "This is a new tagged release"
+            echo "tagged_release=true" >> "$GITHUB_OUTPUT"
+
+            # Ensure that the installed project's reported version actually
+            # matches the tag we pushed.
+            if [[ "${GITHUB_REF_NAME}" != "v${version}" ]]; then
+              echo "Picked up project version didn't match the GITHUB_REF tag $GITHUB_REF"
+              echo "even though the action was triggered by a tag push."
+              exit 1
+            fi
+          else
+            echo "This is an untagged dev release"
+            echo "tagged_release=false" >> "$GITHUB_OUTPUT"
+          fi
+
+          if ! prerelease="$(poe -q is-prerelease "$version")"; then
+            echo "Failed to validate project version: $version"
+            echo "Make sure the version string conforms to PEP440 versioning"
+            exit 1
+          fi
+
+          if [[ "$prerelease" == "false" ]]; then
+            echo "This is a stable version release"
+            echo "prerelease=false" >> "$GITHUB_OUTPUT"
+          elif [[ "$prerelease" == "true" ]]; then
+            echo "This is a pre-release version"
+            echo "prerelease=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Invalid prerelease status: $prerelease"
+            exit 1
+          fi
+
+      - name: Build project for distribution
+        run: uv build --all-packages
+
+      - name: Upload build files
+        uses: actions/upload-artifact@v6
+        with:
+          name: "dist"
+          path: "dist/"
+          if-no-files-found: error
+          retention-days: 5
+
+      # For a tagged release, get changelog content for it, so that we can use
+      # it as the body for a GitHub tag. This also checks that the changelog
+      # for this version was actually already built. If not, this step will
+      # fail the release.
+      - name: Obtain latest changelog
+        if: steps.check-version.outputs.tagged_release == 'true'
+        env:
+          VERSION: ${{ steps.check-version.outputs.version }}
+        run: |
+          # Ensure there are no unprocessed changelog fragments.
+          draft="$(towncrier build --draft --version "${VERSION:?}")"
+          body="$(printf '%s\n' "$draft" | tail -n +3)"
+
+          if [ "$body" != "No significant changes." ]; then
+            echo "Unprocessed changelog fragments found:" >&2
+            echo "$draft" >&2
+            exit 1
+          fi
+
+          # Get version in the latest changelog entry
+          latest=$(grep -m 1 '^## Version ' CHANGELOG.md | cut -d ' ' -f 3)
+
+          if [ -z "$latest" ]; then
+            echo "No changelog entry found." >&2
+            exit 1
+          fi
+
+          if [ "$latest" != "$VERSION" ]; then
+            echo "Expected changelog version $version, but found $latest." >&2
+            exit 1
+          fi
+
+          # Get the last changelog entry
+          sed -n '/^## Version /,$p' CHANGELOG.md \
+            | tail -n +2 \
+            | sed '/^## Version /,$d'
+            > changelog.txt
+
+
+      # For an untagged release, generate a draft changelog from the pending
+      # change fragments.
+      - name: Obtain preview changelog
+        if: steps.check-version.outputs.tagged_release == 'false'
+        env:
+          VERSION: ${{ steps.check-version.outputs.version }}
+        run: |
+          draft="$(towncrier build --draft --version "${VERSION:?}")"
+          body="$(printf '%s\n' "$draft" | tail -n +3)"
+          echo "$body" > changelog.txt
+
+      - name: Upload release changelog
+        uses: actions/upload-artifact@v6
+        with:
+          name: "changelog"
+          path: "changelog.txt"
+          if-no-files-found: error
+          retention-days: 5
+
+  publish-github:
+    name: "Publish a GitHub release"
+    if: needs.build.outputs.tagged_release == 'true' # only publish to GitHub on tagged releases
+    needs: build
+    runs-on: ubuntu-latest
+    environment: release # requires approval
+
+    steps:
+      - name: Download the distribution files from build artifact
+        uses: actions/download-artifact@v7
+        with:
+          name: "dist"
+          path: "dist/"
+
+      - name: Download the changelog from build artifact
+        uses: actions/download-artifact@v7
+        with:
+          name: "changelog"
+
+      - name: Generate token
+        id: generate_token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.PYMINE_BOT_APP_ID }}
+          private-key: ${{ secrets.PYMINE_BOT_PRIVATE_KEY }}
+          permission-contents: write
+
+      - name: Create Release
+        uses: ncipollo/release-action@v1
+        with:
+          artifacts: "dist/*"
+          token: ${{ steps.generate_token.outputs.token }}
+          bodyFile: changelog.txt
+          draft: false
+          prerelease: ${{ needs.build.outputs.prerelease == 'true' }}
+          artifactErrorsFailBuild: true
+          immutableCreate: true
+
+  publish-test-pypi:
+    name: "Publish to Test PyPI"
+    # No if condition here, publish both tagged and untagged releases to Test PyPI.
+    needs: build
+    runs-on: ubuntu-latest
+    environment: test-pypi # no approval
+    permissions:
+      # Used to authenticate to Test PyPI via OIDC.
+      id-token: write
+
+    steps:
+      - name: Download the distribution files from build artifact
+        uses: actions/download-artifact@v7
+        with:
+          name: "dist"
+          path: "dist/"
+
+      - name: Upload to Test PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          # the "legacy" in the URL doesn't mean it's deprecated
+          repository-url: https://test.pypi.org/legacy/
+          # Enable verbose mode for easy debugging
+          verbose: true
+
+  publish-pypi:
+    name: "Publish to PyPI"
+    if: needs.build.outputs.tagged_release == 'true' # only publish to PyPI on tagged releases
+    needs: build
+    runs-on: ubuntu-latest
+    environment: release # requires approval
+    permissions:
+      # Used to authenticate to PyPI via OIDC.
+      id-token: write
+
+    steps:
+      - name: Download the distribution files from build artifact
+        uses: actions/download-artifact@v7
+        with:
+          name: "dist"
+          path: "dist/"
+
+      # This uses PyPI's trusted publishing, so no token is required
+      - name: Release to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+
+  publish-docs:
+    name: "Publish release docs"
+    if: needs.build.outputs.tagged_release == 'true' # only publish release docs on tagged releases
+    # To prevent unapproved runs (outside of the release github environment), this job depends on
+    # the publish-pypi job succeeding. This works around not being able to specify environment:
+    # release for this job (since it's a dispatch job)
+    needs: [build, publish-pypi]
+    uses: ./.github/workflows/docs.yaml
+    permissions:
+      contents: read
+    with:
+      release_type: release
+      version: ${{ needs.build.outputs.version }}
+    secrets: inherit

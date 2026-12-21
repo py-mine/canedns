@@ -103,8 +103,16 @@ fallback-version = "0.0.0.dev0"
 version_scheme = "no-guess-dev"
 local_scheme = "no-local-version"
 
-[tool.poe.tasks]
-version = "python -c 'from importlib.metadata import version; print(version(\"canedns\"))'"
+[tool.poe.tasks.version]
+help = "Obtain the installed version of canedns"
+imports = ["importlib.metadata"]
+expr = "importlib.metadata.version('canedns')"
+
+[tool.poe.tasks.is-prerelease]
+help = "Check whether a PEP 440 version is a pre-release"
+imports = ["packaging.version"]
+expr = "str(packaging.version.Version(version).is_prerelease).lower()"
+args = [{ name = "version", positional = true, required = true }]
 
 [tool.pytest.ini_options]
 minversion = "6.0"
