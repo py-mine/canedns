@@ -7,23 +7,12 @@
 .md-copyright {
     display: flow-root;
     flex: 1;
-    text-align: right;
-}
-
-.md-copyright__highlight {
-    float: left;
     text-align: left;
 }
 
-@media screen and (max-width: 600px) {
-    .md-copyright {
-        text-align: center;
-    }
-
-    .md-copyright__highlight {
-        float: none;
-        text-align: center;
-    }
+.md-copyright__highlight {
+    float: right;
+    text-align: right;
 }
 
 @media screen and (max-width: 600px) {
