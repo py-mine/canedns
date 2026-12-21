@@ -74,7 +74,7 @@ but that does not mean it's also available to be used by anyone in any way they 
 Another important note to keep in mind is that **even if a project has an open-source license**, that license may have
 conditions which are **incompatible** with our codebase. For example, some licenses require that all linked code be
 licensed under the same terms, which may not align with our project's licensing. Always review and understand a license
-before using code under it — **simple attribution often isn't enough**.
+before using code under it; **simple attribution often isn't enough**.
 
 ??? tip "Learn more about software licensing"
 
@@ -92,8 +92,7 @@ may be offensive or discourage people from engaging with our community.
 - The use of inappropriate images, including in an account's avatar
 - The use of inappropriate language, including in an account's nickname
 - Any form of spamming, flaming, baiting or other attention-stealing / disruptive behavior that derails discussions
-- Discussing topics that are overly polarizing, sensitive, or incite arguments.
-- Responding with "RTFM", "just google it" or similar response to help requests
+- Discussing topics that are overly polarizing, sensitive, or incite arguments in public community spaces
 - Other conduct which could be reasonably considered inappropriate
 
 **Examples of generally appropriate behavior:**
@@ -106,10 +105,10 @@ may be offensive or discourage people from engaging with our community.
 
 ## Scope
 
-This Code of Conduct applies within all community spaces, including this repository itself, conversations on any
-platforms officially connected to this project (such as in GitHub issues, emails or platforms like discord). It also
-applies when an individual is officially representing the community in public spaces. Examples of representing our
-community include using an official social media account, or acting as an appointed representative at an online or
+This Code of Conduct applies within all community spaces related to this project, including the code repository,
+conversations on any platforms officially connected to this project (such as in GitHub issues, emails or platforms like
+discord). It also applies when an individual is representing the community in public spaces. Examples of representing
+our community include using a social media account in connection to this project, or representation at an online or
 offline event.
 
 All members involved with the project are expected to follow this Code of Conduct, regardless of their position in the
@@ -126,8 +125,8 @@ Community leaders are responsible for clarifying and enforcing our standards of 
 appropriate and fair corrective action in response to any behavior that they deem inappropriate, threatening,
 offensive, harmful, or otherwise undesirable.
 
-Community leaders have the authority and responsibility to remove, edit, or reject any contributions — such as comments,
-commits, code, wiki edits, issues, or Discord messages — that violate this Code of Conduct. When appropriate, they will
+Community leaders have the authority and responsibility to remove, edit, or reject any contributions (such as comments,
+commits, code, wiki edits, issues, or Discord messages) that violate this Code of Conduct. When appropriate, they will
 also make sure to communicate the reasons for moderation decisions.
 
 If you have experienced or witnessed unacceptable behavior constituting a Code of Conduct violation or have any other
