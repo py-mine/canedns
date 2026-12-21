@@ -10,10 +10,34 @@
         <loc>https://py-mine.github.io/canedns/latest/contributing/guides/</loc>
       </url>
       <url>
+        <loc>https://py-mine.github.io/canedns/latest/contributing/guides/api-reference/</loc>
+      </url>
+      <url>
+        <loc>https://py-mine.github.io/canedns/latest/contributing/guides/breaking-changes/</loc>
+      </url>
+      <url>
         <loc>https://py-mine.github.io/canedns/latest/contributing/guides/changelog/</loc>
       </url>
       <url>
+        <loc>https://py-mine.github.io/canedns/latest/contributing/guides/documentation/</loc>
+      </url>
+      <url>
+        <loc>https://py-mine.github.io/canedns/latest/contributing/guides/great-commits/</loc>
+      </url>
+      <url>
+        <loc>https://py-mine.github.io/canedns/latest/contributing/guides/pre-commit/</loc>
+      </url>
+      <url>
         <loc>https://py-mine.github.io/canedns/latest/contributing/guides/setup/</loc>
+      </url>
+      <url>
+        <loc>https://py-mine.github.io/canedns/latest/contributing/guides/style-guide/</loc>
+      </url>
+      <url>
+        <loc>https://py-mine.github.io/canedns/latest/contributing/guides/type-hints/</loc>
+      </url>
+      <url>
+        <loc>https://py-mine.github.io/canedns/latest/contributing/guides/unit-tests/</loc>
       </url>
       <url>
         <loc>https://py-mine.github.io/canedns/latest/contributing/issue-guide/</loc>
