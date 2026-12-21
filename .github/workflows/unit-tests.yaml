@@ -35,10 +35,10 @@ jobs:
         shell: bash
         run: pytest -vvv
 
-  # This job is used purely to provide a workflow status, which we can mark as a
-  # required action in branch protection rules. This is a better option than marking
-  # the tox-test jobs manually, since their names change as the supported python
-  # versions change. This job provides an easy single action that can be marked required.
+  # This job is used purely to provide a workflow status, which we can mark as a required action in
+  # branch protection rules. This is a better option than marking the test jobs manually, since
+  # their names change as the supported python versions change. This job provides an easy single
+  # action that can be marked required.
   tests-done:
     needs: [unit-tests]
     if: always() && !cancelled()

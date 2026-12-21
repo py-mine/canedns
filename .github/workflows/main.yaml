@@ -36,9 +36,8 @@ jobs:
         }}
     secrets: inherit
 
-  # Produce a pull request payload artifact with various data about the
-  # pull-request event (such as the PR number, title, author, ...).
-  # This data is then be picked up by status-embed.yaml action.
+  # Produce a pull request payload artifact with various data about the pull-request event (such as
+  # the PR number, title, author, ...). This data is then be picked up by status-embed.yaml action.
   pr_artifact:
     name: Produce Pull Request payload artifact
     runs-on: ubuntu-latest

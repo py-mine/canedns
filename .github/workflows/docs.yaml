@@ -8,8 +8,8 @@ on:
         description: "Type of release"
         required: true
         type: string
-        # The choice type isn't available for workflow_call, but we
-        # generally expect the following values here:
+        # The choice type isn't available for workflow_call, but we generally expect the following
+        # values here:
         # - "latest"
         # - "release"
         # - "preview" # a PR docs preview build
@@ -20,8 +20,7 @@ on:
         type: string
 
 # We're using the py-mine bot github app account to perform writes.
-# The default github token is only used in release_type: build-only
-# and it only requires read.
+# The default github token is only used in release_type: build-only and it only requires read.
 permissions:
   contents: read
 
@@ -74,14 +73,12 @@ jobs:
           #
           # We do this for two reasons:
           #
-          # - we want the `gh-pages` branch accessible to `mike deploy`
-          #   (otherwise it would create a new one and then fail on pushing due
-          #   to conflicting histories).
-          # - The documentation build is invoking a towncrier changelog
-          #   generation script, which fetches the project version from the
-          #   package metadata. The version in these metadata is populated by
-          #   hatch-vcs dynamically, however, it needs the proper git tag
-          #   history to report the correct version tag.
+          # - We want the `gh-pages` branch accessible to `mike deploy` (otherwise it would create a
+          #   new one and then fail on pushing due to conflicting histories).
+          # - The documentation build is invoking a towncrier changelog generation script, which
+          #   fetches the project version from the package metadata. The version in these metadata
+          #   is populated by hatch-vcs dynamically, however, it needs the proper git tag history to
+          #   report the correct version tag.
           fetch-depth: 0
 
       - name: Setup git config
@@ -129,9 +126,9 @@ jobs:
           action: deploy
           comment: false # see: https://github.com/rossjrw/pr-preview-action/issues/118
 
-      # This just mimics comment: true behavior, except with the correct token
-      # as rossjrw/pr-preview-action@v1 isn't respecting token for sending the comment,
-      # and we want the comment to be sent by the py-mine bot.
+      # This just mimics comment: true behavior, except with the correct token as
+      # rossjrw/pr-preview-action@v1 isn't respecting token for sending the comment, and we want the
+      # comment to be sent by the py-mine bot.
       # (https://github.com/rossjrw/pr-preview-action/issues/118)
       - name: Leave a sticky PR comment after preview deployment
         if: inputs.release_type == 'preview'
