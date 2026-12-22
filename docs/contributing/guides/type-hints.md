@@ -105,7 +105,7 @@ The type checker that we use in our code-base is **pyrefly**. It's a type checke
 than many of the alternatives and it provides many powerful checking features and settings. It is open-source, and
 maintained by Meta.
 
-??? tip "Why pyrefly over other choices"
+??? question "Why pyrefly over other choices"
 
     The choice behind the pyrefly type-checker in our codebase was made carefully, after reviewing the available feature
     sets of the other options.
@@ -136,7 +136,7 @@ pyrefly check
 
 !!! note ""
 
-    You will need to run this from an [activated][activate-venv] vertual environment while in the project's root
+    You will need to run this from an [activated][activate-venv] virtual environment while in the project's root
     directory.
 
 ### Editor Integration
