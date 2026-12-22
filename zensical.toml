@@ -48,9 +48,7 @@ nav = [
       { "Great commits" = "contributing/guides/great-commits.md" },
     ]}
   ]},
-  { "API Reference" = [
-    "reference/index.md"
-  ]},
+  { "API Reference" = [ "reference/index.md" ]},
 ]
 
 extra_css = [
@@ -84,7 +82,7 @@ features = [
   "navigation.indexes",
   "navigation.instant",
   "navigation.instant.prefetch",
-  # "navigation.instant.progress",
+  "navigation.instant.progress",
   "navigation.path",
   # "navigation.prune",
   "navigation.sections",
