@@ -16,7 +16,9 @@ env:
 
 jobs:
   check-fragment-added:
-    if: github.event.pull_request.user.type != 'Bot' && !contains(github.event.pull_request.labels.*.name, 'skip-fragment-check')
+    if: >-
+      github.event.pull_request.user.type != 'Bot' &&
+      !contains(github.event.pull_request.labels.*.name, 'ci: skip-fragment-check')
     runs-on: ubuntu-latest
 
     steps:
