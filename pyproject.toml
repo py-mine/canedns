@@ -115,6 +115,9 @@ args = [
 uses = { PR_NUMBER = "_pr_number" }
 help = "Create a changelog fragment for this PR (uses github CLI to get PR number); use like: poe changelog-this feature -- -c \"My cool feature\""
 
+[tool.poe.tasks.changelog-preview]
+cmd = "towncrier build --draft --version next"
+help = "Preview the pending changelog for the next version"
 
 [tool.poe.tasks.version]
 help = "Obtain the installed version of canedns"
