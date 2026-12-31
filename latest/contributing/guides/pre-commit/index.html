@@ -1064,6 +1064,23 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pre-commit
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="././" class="md-nav__link md-nav__link--active">
         
   
@@ -1079,6 +1096,81 @@
   
 
       </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#installing-prek" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Installing prek
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#running-manually" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Running manually
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#skipping-prek" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Skipping prek
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hooks-that-modify-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Hooks that modify files
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Configuration
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -1335,6 +1427,11 @@
                       
                     
                     
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
                   
                   <div class="md-sidebar__inner">
                     
@@ -1346,6 +1443,69 @@
   
     
   
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#installing-prek" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Installing prek
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#running-manually" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Running manually
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#skipping-prek" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Skipping prek
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hooks-that-modify-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Hooks that modify files
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Configuration
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
   
 </nav>
                   </div>
@@ -1476,11 +1636,134 @@
   
 
 
-<h1 id="pre-commit-hook">Pre-commit hook<a class="headerlink" href="#pre-commit-hook" title="Permanent link">&para;</a></h1>
-<div class="admonition bug">
-<p class="admonition-title">Work In Progress</p>
-<p>This page is still being written.</p>
+<h1 id="prek-and-the-pre-commit-git-hook">Prek and the Pre-commit Git Hook<a class="headerlink" href="#prek-and-the-pre-commit-git-hook" title="Permanent link">&para;</a></h1>
+<details class="abstract" open="open">
+<summary>Abstract</summary>
+<p>This guide explains how we use <strong>prek</strong> and the pre-commit git hook to automatically run the project's
+linters, formatters, type checkers, and other validation tools before committing. It also covers running
+hooks manually, skipping individual checks, handling automatic file modifications, and locating the
+project's prek configuration.</p>
+</details>
+<p>Now that you've seen the linters, formatters, type-checkers and other tools that we use in the project, you might be
+wondering whether you're really expected to run all of those commands manually, after each change. And of course, you're
+not, that would be really annoying, and very easy to forget.</p>
+<p>So instead of that, we use a tool called <a href="https://prek.j178.dev/"><code>prek</code></a> to automate this process. Prek registers a <a href="https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks">git hook</a>
+called <strong>pre-commit</strong> in your local repository. git will then invoke this hook automatically before creating a commit.</p>
+<p>We configure prek to run our linters, formatters, type checkers, and other validation tools. Each of these checks
+is configured as an individual hook within prek. If any of these hooks fail or modify your files, the commit
+will be aborted, and prek will show you which hooks failed, along with their output - telling you why.</p>
+<details class="question">
+<summary>Why prek over alternatives</summary>
+<p>We chose <strong>prek</strong> primarily because it is a modern, faster alternative to the more widely known
+<a href="https://pre-commit.com"><code>pre-commit</code></a> tool. It is written in Rust and supports existing pre-commit configuration
+files and hooks, making it a practical drop-in replacement for most projects. This means that if you're already
+familiar with <code>pre-commit</code>, you should feel right at home with <code>prek</code> too.</p>
+<p>There are also other alternatives (such as <a href="https://github.com/pplmx/husky-rs"><code>husky-rs</code></a>), though most of those focus on languages
+other than Python and you would often need to install those yourself, as opposed to it being a simple declared
+Python development dependency of our project.</p>
+</details>
+<h2 id="installing-prek">Installing prek<a class="headerlink" href="#installing-prek" title="Permanent link">&para;</a></h2>
+<p>Prek (as in the CLI tool) is installed alongside our project's development dependencies when you run <code>uv sync</code>. However,
+installing the tool itself does not automatically register it as a git hook.</p>
+<p>To make git run prek every time before making a commit, you will need to tell git to do so in your local repository.
+Thankfully, prek has a really convenient command to do that:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>prek<span class="w"> </span>install
+</span></code></pre></div>
+<div class="admonition note">
+<p>You will need to run this from an <a href=".././setup/#activating-the-environment">activated</a> virtual environment while in the project's root
+directory.</p>
 </div>
+<p>This only needs to be done once per clone of the repository.</p>
+<h2 id="running-manually">Running manually<a class="headerlink" href="#running-manually" title="Permanent link">&para;</a></h2>
+<p>Even though in most cases, it will be more than enough to have prek run automatically as a git hook, sometimes,
+you may want to run it manually without making a commit. Normally, prek will also only run select hooks based on the
+staged files that were modified (e.g. <code>pyrefly</code> will only run when a commit modifies a python file, as there's no point
+in running that hook otherwise, assuming the earlier commit could only have been made with it passing). Running manually
+lets you run all of the hooks on the whole of the project.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>You can run this command without having prek installed as a git hook. This does technically also makes it possible
+to avoid installing prek at all and instead running all checks manually each time. But that said, we heavily
+recommend that you instead install pre-commit properly, as it's very easy to forget to run these checks - it's the
+whole reason why we use prek.</p>
+</div>
+<p>To run pre-commit manually you can use the following command:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>prek<span class="w"> </span>run<span class="w"> </span>--all-files
+</span></code></pre></div>
+<h2 id="skipping-prek">Skipping prek<a class="headerlink" href="#skipping-prek" title="Permanent link">&para;</a></h2>
+<div class="admonition info">
+<p class="admonition-title">Automatic skipping</p>
+<p>By default, prek determines which hooks to run based on the staged files and the file filters specified in its
+configuration. For example, a hook that only applies to Python files may be skipped if none of the staged files
+were Python files. This is useful as it can save us some time from running irrelevant checks (or at least irrelevant
+when assuming that in the commit before, these checks passed.)</p>
+<p>When running prek manually, you can instead tell it to consider all tracked files in the repository, regardless
+of which files have been staged.</p>
+</div>
+<p>Even though in most cases enforcing linting before each commit is what we want, there are some situations where we need
+to commit some code which doesn't pass these checks. This can happen for example after a merge, or as a result of
+making a single-purpose commit with the intention to handle the linters in a later commit. In these cases, you can use
+the <code>--no-verify</code> flag when making a commit, telling git to skip the pre-commit hooks and commit directly. This then
+looks something like:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"My unchecked commit"</span><span class="w"> </span>--no-verify
+</span></code></pre></div>
+<p>You can also only skip a specific hook, by setting the <code>PREK_SKIP</code> environment variable (e.g. <code>PREK_SKIP=ruff-linter</code>)
+or even multiple hooks (<code>PREK_SKIP=ruff-linter,ruff-formatter</code>). When making a commit, this would look like:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">POSIX (Bash / Zsh)</label><label for="__tabbed_1_2">Windows (PowerShell)</label><label for="__tabbed_1_3">Windows (CMD)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nv">PREK_SKIP</span><span class="o">=</span><span class="s2">"check-toml,pyrefly,ruff-linter"</span><span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"My partially checked commit"</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nv">$env:PREK_SKIP</span> <span class="p">=</span> <span class="s2">"check-toml,pyrefly,ruff-linter"</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">git</span> <span class="n">commit</span> <span class="n">-m</span> <span class="s2">"My partially checked commit"</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nb">Remove-Item</span> <span class="n">Env</span><span class="p">:</span><span class="n">PREK_SKIP</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>set "PREK_SKIP=check-toml,pyrefly,ruff-linter"
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>git commit -m "My partially checked commit"
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>set "PREK_SKIP="
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<div class="admonition note">
+<p>The names of the individual hooks are their IDs, you can find those in the <a href="#configuration">configuration file</a> for
+pre-commit.</p>
+</div>
+<p>Whenever possible, prefer skipping only the specific hooks that prevent you from making a commit rather than
+bypassing all checks using <code>--no-verify</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This kind of verification skipping should be used sparingly. We value a clean history which consistently follows
+our linting guidelines, and making commits with linting issues only leads to more commits, fixing those issues
+later. In general, that is an anti-pattern and should be avoided. But as with everything, exceptions happen, and in
+some cases skipping the checks may simply be the best option. We just ask you to make sure this is really the case
+before you choose to do so.</p>
+<p>It is also worth noting that even if you do decide to skip running these checks, our CI workflow will run these
+pre-commit checks anyway after you push, and it will end up failing if you've pushed code that doesn't meet our
+linter configuration. A PR with failing CI checks cannot be merged.</p>
+</div>
+<h2 id="hooks-that-modify-files">Hooks that modify files<a class="headerlink" href="#hooks-that-modify-files" title="Permanent link">&para;</a></h2>
+<p>Some hooks can automatically modify your files. For example, the Ruff formatter may reformat your Python files
+if they do not already conform to our formatting rules.</p>
+<p>By default, when a hook modifies your files, prek will report the hook as failed, causing git to abort the
+commit. The automatic modifications will be left unstaged in your working tree, allowing you to review them
+before including them in your commit.</p>
+<p>After reviewing the changes, you should stage the appropriate modifications using <code>git add</code> and attempt to
+make the commit again.</p>
+<p>When committing a <a href=".././great-commits/#partial-adds">partial change</a>, prek temporarily sets aside your unstaged changes so that
+the hooks can operate on the contents that would actually be committed. Once the hooks have finished running,
+prek restores your unstaged changes.</p>
+<p>If the automatic file modifications conflict with your unstaged changes, prek may revert those automatic modifications
+in order to safely restore your original changes. In this case, you will need to resolve the reported issues manually
+and update your staged changes accordingly.</p>
+<h2 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">&para;</a></h2>
+<p>You can find prek's configuration in the <code>.pre-commit-config.yaml</code> file, where we define which tools should be run and
+how. Currently, prek runs ruff linter, ruff formatter, the type checker, but also a checker for some issues in TOML/YAML
+files, trailing whitespace, and similar minor issues.</p>
 
 
 
