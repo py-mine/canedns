@@ -16,7 +16,7 @@ Alternatively, you can also reach out to the maintainer team directly. See the i
 ## Reporting a Code of Conduct violation
 
 If you think someone in our community is behaving in a way that directly violates our [code of
-conduct](https://py-mine.github.io/canedns/latest/contributing/code-of-conduct), please report this violation to any one
+conduct](https://py-mine.github.io/canedns/latest/meta/code-of-conduct/), please report this violation to any one
 of the project's maintainers.
 
 We ask you not to use the issue tracker, or any other shared public channels (such as the channels on our discord
