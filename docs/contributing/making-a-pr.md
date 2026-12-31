@@ -10,7 +10,7 @@ documentation updates, or new features.
 !!! important "Code quality requirements"
 
     While we encourage and appreciate contributions, maintaining high code quality is crucial to us. Before submitting a
-    contribution, make sure you're familiar with both this guide, and our general [contributing guidelines], which
+    contribution, make sure you're familiar with both this guide and our general [contributing guidelines], which
     describe our coding standards, development tools, and expected practices. Contributions that don't meet these
     standards may require further changes or be rejected outright.
 
@@ -32,7 +32,7 @@ wasting everyone's time.
 
 Of course, you are welcome to start working on the issue even before getting assigned to it. However, please be aware
 that sometimes, we may choose not to pursue a certain feature, because it doesn't fit what we want for the project. In
-such cases, your work might not end up being used. Getting the issue assigned tells you ahead of time that we're
+such cases, your work might not end up being used. Getting assigned to the issue tells you ahead of time that we're
 actually interested in what was proposed, and agree with it. It can also let us discuss some details about the
 implementation approach, which could also end up saving you a fair bit of time, rather than it only being requested as a
 change to the PR you already made.
@@ -43,14 +43,14 @@ change to the PR you already made.
     necessary. If you're just fixing a typo, improving the wording, or making some minor optimizations to the code, you
     can safely skip this step.
 
-    The point of encouraging issues is to prevent needlessly wasting people's time, and letting us do triage and
+    The point of encouraging issues is to prevent needlessly wasting people's time and help us with triage and
     bookkeeping. However, with some minor tasks (e.g. fixing typos), it might actually take you longer to create a full
     issue about the problem than it would to just submit a quick fix.
 
     There's therefore no point in cluttering the issue tracker with a bunch of minor issues that can often be fixed in
     just a few minutes.
 
-If you've been assigned to an issue but no longer have the time or interest to work on it, please let us know. There's
+If you've been assigned to an issue but no longer have the time or interest to work on, please let us know. There's
 nothing wrong with changing your mind, but letting us know allows us to make the issue available to other contributors
 again.
 
@@ -87,12 +87,6 @@ descriptions usually do the following:
   first, but it might not be so obvious to a reviewer. Mention these choices and your reasoning when this happens.
   (Though in many cases, an inline comment in the code is better than one in the PR, so that future readers can see it
   immediately.)
-- **Avoid unnecessary clutter:** We generally aren't interested in how many tests were changed, an exact difference
-  before and after in the test coverage percentages, or other "readout" style descriptions of what the change did. These
-  sort of details are often common with AI generated changes, and usually just clutter the description with details that
-  aren't really that important, and are better observed in the code diff or test runs themselves. Instead, these details
-  just take up our time on reading info that isn't actually helpful at all. Keep it concise and only mention what's
-  actually relevant.
 - **Avoid unnecessary clutter.** We generally aren't interested in statistics such as the number of tests modified or
   changes in test coverage percentages. These kinds of "readout" style descriptions, often found in AI-generated PR
   bodies, provide little value when the information is already available in the diff or CI results. Focus on information
@@ -225,11 +219,7 @@ Some helpful tips:
 
         **Title:** Fix typo in contributing documentation
 
-        **Body:**
-
-        ```markdown
-        <!-- left empty, the code diff is enough for a simple change like this -->
-        ```
+        **Body:** *(Empty, the title and diff provide enough context for a change this simple.)*
 
 
 ## Work in Progress PRs
@@ -260,10 +250,6 @@ Once your implementation is complete and is, in your own opinion, ready to be me
     ![image](../assets/draft-pr-unmark.png){ width="600" }
 </figure>
 
-## Contributing guidelines
-
-In order to make a successful contribution, it is **required** that you get familiar with our [contributing guidelines].
-
 ## Automated checks
 
 The project includes various CI workflows that will run automatically for your pull request after every push and check
@@ -279,16 +265,15 @@ PR. Simply wait for a maintainer to approve them:
     ![image](../assets/workflow-needs-approval.png){ width="600" }
 </figure>
 
-Once the CI workflows were approved (or, if you're an established contributor), you will soon notice an icon next to
-your commits, which will be one of:
+Once the CI workflows have been approved (or, if you're an established contributor), you will soon notice an icon next
+to your commits, which will be one of:
 
 - :octicons-dot-fill-16:{ style="color: #d29922" }: Some CI checks are still pending or running.
 - :octicons-check-16:{ style="color: #3fb950" }: All configured CI checks have passed.
 - :octicons-x-16:{ style="color: #f85149" }: One or more CI checks have failed.
 
-If you see that a CI workflow fails on your PR, it is an indication that one of the tools that we're using to check your
-code has failed. To find more info, click on the icon to see which workflows have failed, and for more info, click on
-the **Details** button next to it:
+If a CI check fails, click on the status icon next to your commit to see which checks have failed specifically. You can
+then click on the **Details** button next to a failed check to investigate what went wrong:
 
 <figure markdown="span">
     ![image](../assets/failed-ci-commit.png){ width="600" }
@@ -318,9 +303,9 @@ relevant tool:
 And now you know what's wrong, and how to fix it!
 
 That all said, you generally shouldn't rely purely on these CI workflows to let you know if you made a mistake, instead,
-you should run these tools on your own machine during the development. Many of these tools can fix the violations for
-you automatically and it will generally be a better experience for you than a constant back-and-forth with the CI,
-leading to a bunch of "Fix the CI" commits, which just clutter the git history.
+you should run these tools on your own machine during development. Many of these tools can fix the violations for you
+automatically and it will generally be a better experience for you than a constant back-and-forth with the CI, leading
+to a bunch of "Fix the CI" commits, which just clutter the git history.
 
 Make sure to read our [contributing guidelines] thoroughly, as they describe how to use these tools and even how to have
 them run automatically before each commit, so you won't forget.
@@ -335,9 +320,6 @@ incomplete.
 
     Although we try to keep our workflows stable and reliable, issues with our CI configuration or GitHub's
     infrastructure can occasionally cause checks to fail.
-
-    In such cases, we can merge your PR even with failing checks, or provide a fix that you can incorporate into your
-    branch.
 
     Letting us know about this is generally enough, and we can merge your PR even with failing checks in these special
     cases, or update the underlying issue in the CI workflow, which you can then merge back into your own branch, making
@@ -356,7 +338,7 @@ Once a maintainer approves your pull request, it can be merged into the `main` b
     pull request.
 
     However, you can also just wait until we get to your PR. You aren't expected to assign reviewers unless you want
-    someone specific to do the review. Just make sure that your PR is marked as ready for review and not draft.
+    someone specific to do the review. Just make sure that your PR is marked as ready for review and no longer a draft.
 
 ### Receiving Feedback
 
@@ -392,10 +374,10 @@ necessary.
 
 For trivial changes, such as fixing a typo or applying a GitHub code suggestion exactly as written, you're welcome to
 resolve the conversation yourself. For more involved changes, however, please leave that to the reviewer. If in doubt,
-it's better to leave a conversation opened.
+it's better to leave the conversation unresolved.
 
 Before a pull request can be merged, we require that all review conversations are resolved. We use this policy to make
-sure that we don't forget about something that was already pointed out, especially in bigger PRs where GitHub tends to
+sure that we don't forget about something that was already pointed out, especially in larger PRs where GitHub tends to
 collapse older messages together, and it's easy to skip a suggestion that GitHub hid. This is also why we like to close
 these suggestions ourselves, so that we can verify that our request was met in the way that we approve of.
 
@@ -441,8 +423,8 @@ During a code review, try to focus on the following aspects:
     - The code changes look good, but you forgot to update the usage documentation.
     ```
 
-Always be respectful and considerate when giving feedback. Remember that the goal is to improve the code and help the
-author grow as a developer.
+Always be respectful and considerate when giving feedback. Remember that the goal is to improve the code together, share
+knowledge, and learn from each other.
 
 !!! success "Be Positive"
 
