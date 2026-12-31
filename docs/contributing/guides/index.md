@@ -82,6 +82,6 @@ These documents were inspired by [Python Discord's CONTRIBUTING agreement.][pydi
 [pre-commit]: ./pre-commit.md
 [great-commits]: ./great-commits.md
 [changelog]: ./changelog.md
-[issue-before-pr]: ../making-a-pr.md#get-assigned-to-the-issue
+[issue-before-pr]: ../making-a-pr.md#getting-assigned-to-an-issue
 [Code of Conduct]: ../../meta/code-of-conduct.md
 [pydis-contributing]: https://github.com/python-discord/bot/blob/master/CONTRIBUTING.md
