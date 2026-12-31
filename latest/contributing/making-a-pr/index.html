@@ -921,17 +921,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#contributing-guidelines" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Contributing guidelines
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#automated-checks" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1538,17 +1527,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#contributing-guidelines" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Contributing guidelines
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#automated-checks" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1707,7 +1685,7 @@ documentation updates, or new features.</p>
 <div class="admonition important">
 <p class="admonition-title">Code quality requirements</p>
 <p>While we encourage and appreciate contributions, maintaining high code quality is crucial to us. Before submitting a
-contribution, make sure you're familiar with both this guide, and our general <a href=".././guides/">contributing guidelines</a>, which
+contribution, make sure you're familiar with both this guide and our general <a href=".././guides/">contributing guidelines</a>, which
 describe our coding standards, development tools, and expected practices. Contributions that don't meet these
 standards may require further changes or be rejected outright.</p>
 </div>
@@ -1725,7 +1703,7 @@ us coordinate contributions and avoid having multiple people independently worki
 wasting everyone's time.</p>
 <p>Of course, you are welcome to start working on the issue even before getting assigned to it. However, please be aware
 that sometimes, we may choose not to pursue a certain feature, because it doesn't fit what we want for the project. In
-such cases, your work might not end up being used. Getting the issue assigned tells you ahead of time that we're
+such cases, your work might not end up being used. Getting assigned to the issue tells you ahead of time that we're
 actually interested in what was proposed, and agree with it. It can also let us discuss some details about the
 implementation approach, which could also end up saving you a fair bit of time, rather than it only being requested as a
 change to the PR you already made.</p>
@@ -1734,13 +1712,13 @@ change to the PR you already made.</p>
 <p>While we generally do encourage contributors to open an issue and get assigned to it first, this isn't always
 necessary. If you're just fixing a typo, improving the wording, or making some minor optimizations to the code, you
 can safely skip this step.</p>
-<p>The point of encouraging issues is to prevent needlessly wasting people's time, and letting us do triage and
+<p>The point of encouraging issues is to prevent needlessly wasting people's time and help us with triage and
 bookkeeping. However, with some minor tasks (e.g. fixing typos), it might actually take you longer to create a full
 issue about the problem than it would to just submit a quick fix.</p>
 <p>There's therefore no point in cluttering the issue tracker with a bunch of minor issues that can often be fixed in
 just a few minutes.</p>
 </div>
-<p>If you've been assigned to an issue but no longer have the time or interest to work on it, please let us know. There's
+<p>If you've been assigned to an issue but no longer have the time or interest to work on, please let us know. There's
 nothing wrong with changing your mind, but letting us know allows us to make the issue available to other contributors
 again.</p>
 <p>To prevent issues from being blocked by long-term inactivity, we may also remove your assignment if there has been no
@@ -1773,12 +1751,6 @@ descriptions usually do the following:</p>
   first, but it might not be so obvious to a reviewer. Mention these choices and your reasoning when this happens.
   (Though in many cases, an inline comment in the code is better than one in the PR, so that future readers can see it
   immediately.)</li>
-<li><strong>Avoid unnecessary clutter:</strong> We generally aren't interested in how many tests were changed, an exact difference
-  before and after in the test coverage percentages, or other "readout" style descriptions of what the change did. These
-  sort of details are often common with AI generated changes, and usually just clutter the description with details that
-  aren't really that important, and are better observed in the code diff or test runs themselves. Instead, these details
-  just take up our time on reading info that isn't actually helpful at all. Keep it concise and only mention what's
-  actually relevant.</li>
 <li><strong>Avoid unnecessary clutter.</strong> We generally aren't interested in statistics such as the number of tests modified or
   changes in test coverage percentages. These kinds of "readout" style descriptions, often found in AI-generated PR
   bodies, provide little value when the information is already available in the diff or CI results. Focus on information
@@ -1899,9 +1871,7 @@ descriptions usually do the following:</p>
 </div>
 <div class="tabbed-block">
 <p><strong>Title:</strong> Fix typo in contributing documentation</p>
-<p><strong>Body:</strong></p>
-<div class="language-markdown highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>&lt;!-- left empty, the code diff is enough for a simple change like this --&gt;
-</span></code></pre></div>
+<p><strong>Body:</strong> <em>(Empty, the title and diff provide enough context for a change this simple.)</em></p>
 </div>
 </div>
 </div>
@@ -1936,8 +1906,6 @@ ignored and may receive additional attention when early feedback or discussion i
 <figure>
     <img alt="image" src="../../assets/draft-pr-unmark.png" width="600" />
 </figure>
-<h2 id="contributing-guidelines">Contributing guidelines<a class="headerlink" href="#contributing-guidelines" title="Permanent link">&para;</a></h2>
-<p>In order to make a successful contribution, it is <strong>required</strong> that you get familiar with our <a href=".././guides/">contributing guidelines</a>.</p>
 <h2 id="automated-checks">Automated checks<a class="headerlink" href="#automated-checks" title="Permanent link">&para;</a></h2>
 <p>The project includes various CI workflows that will run automatically for your pull request after every push and check
 your changes with various tools. These tools are here to ensure that your code meets our basic quality and correctness
@@ -1949,16 +1917,15 @@ PR. Simply wait for a maintainer to approve them:</p>
 <figure>
     <img alt="image" src="../../assets/workflow-needs-approval.png" width="600" />
 </figure>
-<p>Once the CI workflows were approved (or, if you're an established contributor), you will soon notice an icon next to
-your commits, which will be one of:</p>
+<p>Once the CI workflows have been approved (or, if you're an established contributor), you will soon notice an icon next
+to your commits, which will be one of:</p>
 <ul>
 <li><span aria-hidden="true" class="twemoji" style="color: #d29922"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M8 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8"/></svg></span>: Some CI checks are still pending or running.</li>
 <li><span aria-hidden="true" class="twemoji" style="color: #3fb950"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 .018-1.042.75.75 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0"/></svg></span>: All configured CI checks have passed.</li>
 <li><span aria-hidden="true" class="twemoji" style="color: #f85149"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.749.749 0 0 1 1.275.326.75.75 0 0 1-.215.734L9.06 8l3.22 3.22a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215L8 9.06l-3.22 3.22a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06"/></svg></span>: One or more CI checks have failed.</li>
 </ul>
-<p>If you see that a CI workflow fails on your PR, it is an indication that one of the tools that we're using to check your
-code has failed. To find more info, click on the icon to see which workflows have failed, and for more info, click on
-the <strong>Details</strong> button next to it:</p>
+<p>If a CI check fails, click on the status icon next to your commit to see which checks have failed specifically. You can
+then click on the <strong>Details</strong> button next to a failed check to investigate what went wrong:</p>
 <figure>
     <img alt="image" src="../../assets/failed-ci-commit.png" width="600" />
 </figure>
@@ -1979,9 +1946,9 @@ relevant tool:</p>
 </figure>
 <p>And now you know what's wrong, and how to fix it!</p>
 <p>That all said, you generally shouldn't rely purely on these CI workflows to let you know if you made a mistake, instead,
-you should run these tools on your own machine during the development. Many of these tools can fix the violations for
-you automatically and it will generally be a better experience for you than a constant back-and-forth with the CI,
-leading to a bunch of "Fix the CI" commits, which just clutter the git history.</p>
+you should run these tools on your own machine during development. Many of these tools can fix the violations for you
+automatically and it will generally be a better experience for you than a constant back-and-forth with the CI, leading
+to a bunch of "Fix the CI" commits, which just clutter the git history.</p>
 <p>Make sure to read our <a href=".././guides/">contributing guidelines</a> thoroughly, as they describe how to use these tools and even how to have
 them run automatically before each commit, so you won't forget.</p>
 <p>Passing the CI workflows is a requirement in order to get your pull request merged. If a maintainer sees a PR that's
@@ -1992,8 +1959,6 @@ incomplete.</p>
 <p>If your PR cannot pass CI for reasons outside your control, let us know in the PR description or a comment.</p>
 <p>Although we try to keep our workflows stable and reliable, issues with our CI configuration or GitHub's
 infrastructure can occasionally cause checks to fail.</p>
-<p>In such cases, we can merge your PR even with failing checks, or provide a fix that you can incorporate into your
-branch.</p>
 <p>Letting us know about this is generally enough, and we can merge your PR even with failing checks in these special
 cases, or update the underlying issue in the CI workflow, which you can then merge back into your own branch, making
 the CI pass again.</p>
@@ -2007,7 +1972,7 @@ provide feedback and suggestions for improvement.</p>
 <p>You can explicitly request a review from someone by <a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/requesting-a-pull-request-review">assigning them as a reviewer</a> to your
 pull request.</p>
 <p>However, you can also just wait until we get to your PR. You aren't expected to assign reviewers unless you want
-someone specific to do the review. Just make sure that your PR is marked as ready for review and not draft.</p>
+someone specific to do the review. Just make sure that your PR is marked as ready for review and no longer a draft.</p>
 </details>
 <h3 id="receiving-feedback">Receiving Feedback<a class="headerlink" href="#receiving-feedback" title="Permanent link">&para;</a></h3>
 <p>It's perfectly normal for a pull request to require changes after a review. Feedback isn't necessarily an indication
@@ -2033,9 +1998,9 @@ comment. If it's already clear from your latest changes that you've addressed th
 necessary.</p>
 <p>For trivial changes, such as fixing a typo or applying a GitHub code suggestion exactly as written, you're welcome to
 resolve the conversation yourself. For more involved changes, however, please leave that to the reviewer. If in doubt,
-it's better to leave a conversation opened.</p>
+it's better to leave the conversation unresolved.</p>
 <p>Before a pull request can be merged, we require that all review conversations are resolved. We use this policy to make
-sure that we don't forget about something that was already pointed out, especially in bigger PRs where GitHub tends to
+sure that we don't forget about something that was already pointed out, especially in larger PRs where GitHub tends to
 collapse older messages together, and it's easy to skip a suggestion that GitHub hid. This is also why we like to close
 these suggestions ourselves, so that we can verify that our request was met in the way that we approve of.</p>
 <h3 id="giving-feedback">Giving Feedback<a class="headerlink" href="#giving-feedback" title="Permanent link">&para;</a></h3>
@@ -2063,18 +2028,18 @@ maintainers to understand.</p>
 <details class="example">
 <summary>Good Code Review Feedback</summary>
 <p>Here are some examples of good code review feedback:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>- Great work on the new function! I'd say the implementation looks good overall.
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>- The tests cover most of the functionality, but they're missing a test case for edge case X. Could you please add a test for that?
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>- The logic in the new function is somewhat complex. Can we break it up into smaller functions for better clarity?
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>- The new feature is well-implemented, but it would be great to add more inline comments to explain the logic, as
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>  it isn't easy to understand.
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>- There's a typo in the docstring.
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>- The configuration settings are hard-coded. Can you move them to a configuration file to make it easier to manage?
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>- The code changes look good, but you forgot to update the usage documentation.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>- Great work on the new function! I'd say the implementation looks good overall.
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>- The tests cover most of the functionality, but they're missing a test case for edge case X. Could you please add a test for that?
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>- The logic in the new function is somewhat complex. Can we break it up into smaller functions for better clarity?
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>- The new feature is well-implemented, but it would be great to add more inline comments to explain the logic, as
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>  it isn't easy to understand.
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>- There's a typo in the docstring.
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>- The configuration settings are hard-coded. Can you move them to a configuration file to make it easier to manage?
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>- The code changes look good, but you forgot to update the usage documentation.
 </span></code></pre></div>
 </details>
-<p>Always be respectful and considerate when giving feedback. Remember that the goal is to improve the code and help the
-author grow as a developer.</p>
+<p>Always be respectful and considerate when giving feedback. Remember that the goal is to improve the code together, share
+knowledge, and learn from each other.</p>
 <div class="admonition success">
 <p class="admonition-title">Be Positive</p>
 <p>Don't forget to acknowledge the positive aspects of the contribution as well!</p>
