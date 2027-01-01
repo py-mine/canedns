@@ -46,9 +46,6 @@
         <loc>https://py-mine.github.io/canedns/latest/contributing/making-a-pr/</loc>
       </url>
       <url>
-        <loc>https://py-mine.github.io/canedns/latest/contributing/security-policy/</loc>
-      </url>
-      <url>
         <loc>https://py-mine.github.io/canedns/latest/installation/</loc>
       </url>
       <url>
@@ -61,7 +58,13 @@
         <loc>https://py-mine.github.io/canedns/latest/meta/code-of-conduct/</loc>
       </url>
       <url>
+        <loc>https://py-mine.github.io/canedns/latest/meta/contact/</loc>
+      </url>
+      <url>
         <loc>https://py-mine.github.io/canedns/latest/meta/license/</loc>
+      </url>
+      <url>
+        <loc>https://py-mine.github.io/canedns/latest/meta/security-policy/</loc>
       </url>
       <url>
         <loc>https://py-mine.github.io/canedns/latest/meta/support/</loc>
