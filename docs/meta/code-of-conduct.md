@@ -143,7 +143,7 @@ so, follow these steps:
 3. We also kindly ask that you maintain confidentiality and avoid any public discussions of the violation.
 
 For more details about how to reach out to the maintainers, see the [security
-policy](../contributing/security-policy.md).
+policy](../meta/security-policy.md).
 
 ## Enforcement Guidelines
 

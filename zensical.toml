@@ -26,6 +26,7 @@ nav = [
     { "Getting help" = "meta/support.md" },
     { "Versioning Model" = "meta/versioning.md" },
     { "Changelog" = "meta/changelog.md" },
+    { "Security Policy" = "meta/security-policy.md" },
     { "Code of Conduct" = "meta/code-of-conduct.md" },
     { "Attributions" = "meta/attribution.md" },
     { "License" = "meta/license.md" },
@@ -33,7 +34,6 @@ nav = [
   { "Contributing" = [
     { "Bugs & Feature requests" = "contributing/issue-guide.md" },
     { "Making a pull request" = "contributing/making-a-pr.md" },
-    { "Security Policy" = "contributing/security-policy.md" },
     { "Guides" = [
       "contributing/guides/index.md",
       { "Setting things up" = "contributing/guides/setup.md" },

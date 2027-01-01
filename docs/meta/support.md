@@ -9,4 +9,4 @@
 [issue-guide]: ../contributing/issue-guide.md
 [github-discussions]: https://github.com/py-mine/canedns/discussions
 [discord server]: https://discord.gg/C2wX7zduxC
-[security policy]: ../contributing/security-policy.md
+[security policy]: ../meta/security-policy.md
