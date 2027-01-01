@@ -24,6 +24,7 @@ nav = [
   { "Usage" = "usage/index.md"},
   { "Meta" = [
     { "Getting help" = "meta/support.md" },
+    { "Contact" = "meta/contact.md" },
     { "Versioning Model" = "meta/versioning.md" },
     { "Changelog" = "meta/changelog.md" },
     { "Security Policy" = "meta/security-policy.md" },

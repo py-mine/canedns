@@ -132,18 +132,32 @@ also make sure to communicate the reasons for moderation decisions.
 If you have experienced or witnessed unacceptable behavior constituting a Code of Conduct violation or have any other
 Code of Conduct concerns, please let us know and we will do our best to resolve this issue.
 
-## Reporting a Code of Conduct violation
+## Reporting a Code of Conduct Violation
 
-If you think that someone is violating the Code of Conduct, you can report it to any repository maintainer. When doing
-so, follow these steps:
+If you have experienced or witnessed behavior that violates this Code of Conduct, we encourage you to report it
+privately to any of the project's maintainers. Available communication methods are listed on our [Contact
+page][contact].
 
-1. Contact a repository maintainer via email or Discord DM. Avoid using public channels for these reports.
-2. When submitting the report, make sure to provide all the necessary details of the incident, including context and
-   relevant links/screenshots.
-3. We also kindly ask that you maintain confidentiality and avoid any public discussions of the violation.
+Please include as much relevant information as possible, such as:
 
-For more details about how to reach out to the maintainers, see the [security
-policy](../meta/security-policy.md).
+- A description of the incident and its surrounding context.
+- The individuals involved and any relevant witnesses.
+- Relevant messages, screenshots, links, or other supporting evidence.
+
+You do not need to provide all of this information to submit a report.
+
+!!! important
+
+    If your report concerns the behavior of one of the project's maintainers, please contact another maintainer. The
+    person whose behavior is being reported should not be involved in assessing the report or deciding on enforcement
+    actions.
+
+We ask that you avoid discussing reports publicly within our community spaces. We will handle reports discreetly and
+respect the privacy of those involved, sharing information only where reasonably necessary to investigate the incident
+and take appropriate action.
+
+We will do our best to respond to reports promptly and address them fairly in accordance with the enforcement guidelines
+below.
 
 ## Enforcement Guidelines
 
@@ -178,3 +192,5 @@ list of these projects:
 - Rust-lang: <https://www.rust-lang.org/policies/code-of-conduct>
 - Code Fellows: <https://github.com/codefellows/code-of-conduct>
 - Python Discord: <https://www.pythondiscord.com/pages/code-of-conduct/>
+
+[contact]: contact.md
