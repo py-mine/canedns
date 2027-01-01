@@ -25,14 +25,14 @@ under LGPL as well.
 
         <a href="https://github.com/py-mine/canedns">CaneDNS</a>
 
-        Copyright &copy; 2026 CaneDNS contributors
+        Copyright &copy; 2027 CaneDNS contributors
 
     === "HTML"
 
         ```html
         <a href="https://github.com/py-mine/canedns">CaneDNS</a>
 
-        Copyright &copy; 2026 CaneDNS contributors
+        Copyright &copy; 2027 CaneDNS contributors
         ```
 
 ## This documentation
@@ -45,7 +45,7 @@ This documentation itself follows a Creative Commons license: <a href="https://c
 
     === "Rendered"
 
-        <a href="https://py-mine.github.io/canedns">CaneDNS Documentation</a> &copy; 2026 by <a href="mailto:itsdrike@protonmail.com">ItsDrike</a>
+        <a href="https://py-mine.github.io/canedns">CaneDNS Documentation</a> &copy; 2027 by <a href="mailto:itsdrike@protonmail.com">ItsDrike</a>
 
         If you also need the license identifier, use the following:
 
@@ -54,7 +54,7 @@ This documentation itself follows a Creative Commons license: <a href="https://c
     === "HTML"
 
         ```html
-        <a href="https://py-mine.github.io/canedns">CaneDNS Documentation</a> &copy; 2026 by <a href="mailto:itsdrike@protonmail.com">ItsDrike</a>
+        <a href="https://py-mine.github.io/canedns">CaneDNS Documentation</a> &copy; 2027 by <a href="mailto:itsdrike@protonmail.com">ItsDrike</a>
         ```
 
         If you also need the license identifier, use the following:

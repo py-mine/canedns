@@ -8,12 +8,12 @@ Instead, it follows a Creative Commons license: <a href="https://creativecommons
 
 If you need a copyright header for proper attribution, you can use:
 
-<a href="https://py-mine.github.io/canedns">CaneDNS Documentation</a> &copy; 2026 by <a href="mailto:itsdrike@protonmail.com">ItsDrike</a>
+<a href="https://py-mine.github.io/canedns">CaneDNS Documentation</a> &copy; 2027 by <a href="mailto:itsdrike@protonmail.com">ItsDrike</a>
 
 In HTML:
 
 ```html
-<a href="https://py-mine.github.io/canedns">CaneDNS Documentation</a> &copy; 2026 by <a href="mailto:itsdrike@protonmail.com">ItsDrike</a>
+<a href="https://py-mine.github.io/canedns">CaneDNS Documentation</a> &copy; 2027 by <a href="mailto:itsdrike@protonmail.com">ItsDrike</a>
 ```
 
 If you also need the license identifier, use the following:

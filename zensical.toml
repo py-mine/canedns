@@ -3,7 +3,7 @@ site_name = "CaneDNS"
 site_url = "https://py-mine.github.io/canedns"
 site_description = "Library providing easy sync and async DNS interactions"
 site_author = "ItsDrike"
-copyright = 'CaneDNS Documentation &copy; 2026 by <a href="mailto:itsdrike@protonmail.com">ItsDrike</a>'
+copyright = 'CaneDNS Documentation &copy; 2027 by <a href="mailto:itsdrike@protonmail.com">ItsDrike</a>'
 
 repo_url = "https://github.com/py-mine/canedns"
 repo_name = "py-mine/canedns"
