@@ -20,3 +20,11 @@ max_line_length = 100
 indent_size = 4
 trim_trailing_whitespace = false
 max_line_length = 120
+
+[changes/*.md]
+# Towncrier adds two spaces of indentation when generating changelog entries,
+# resulting in four spaces in CHANGELOG.md.
+indent_size = 2
+# Remove the two additional spaces added by towncrier from the max line length
+# so that the generated CHANGELOG.md itself still has max line length of 120.
+max_line_length = 118
